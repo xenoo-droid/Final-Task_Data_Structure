@@ -1,6 +1,6 @@
 from graph_adt import Graph
 
-# Data Contoh Peta Norwegia
+# Norway Map Sample Data
 SAMPLE_VERTICES = [
     "Alta", "Kirkenes", "Tromsø", "Narvik", "Bodø", "Mo i Rana", "Steinkjer",
     "Trondheim", "Molde", "Ålesund", "Røros", "Førde", "Lillehammer", "Hamar",
@@ -33,19 +33,19 @@ def load_sample(graph):
         graph.add_vertex(name)
     for a, b, w in SAMPLE_EDGES:
         graph.add_edge(a, b, w)
-    print(f"Data contoh dimuat: {len(SAMPLE_VERTICES)} vertex, {len(SAMPLE_EDGES)} edge.")
+    print(f"Sample data loaded: {len(SAMPLE_VERTICES)} vertices, {len(SAMPLE_EDGES)} edges.")
 
 
-# Input Nama
+# Input Name
 def input_name(prompt):
     while True:
         name = input(prompt).strip()
         if name:
             return name
-        print("Nama tidak boleh kosong.")
+        print("Name cannot be empty.")
 
 
-# Input Bobot
+# Input Weight
 def input_weight(prompt):
     while True:
         try:
@@ -54,102 +54,102 @@ def input_weight(prompt):
                 return int(w) if w.is_integer() else w
         except ValueError:
             pass
-        print("Bobot harus angka lebih dari 0.")
+        print("Weight must be a number greater than 0.")
 
 
-# Menu Tambah Vertex
+# Add Vertex Menu
 def menu_add_vertex(graph):
-    n = int(input_weight("Jumlah vertex yang akan ditambah: "))
+    n = int(input_weight("Number of vertices to add: "))
     for i in range(n):
-        name = input_name(f"Nama daerah ke-{i + 1}: ")
+        name = input_name(f"Region name #{i + 1}: ")
         if graph.add_vertex(name):
-            print(f"Vertex '{name}' ditambahkan.")
+            print(f"Vertex '{name}' added.")
         else:
-            print(f"Vertex '{name}' sudah ada.")
+            print(f"Vertex '{name}' already exists.")
 
 
-# Menu Tambah Edge
+# Add Edge Menu
 def menu_add_edge(graph):
-    n = int(input_weight("Jumlah edge yang akan ditambah: "))
+    n = int(input_weight("Number of edges to add: "))
     for i in range(n):
-        print(f"Edge ke-{i + 1}")
+        print(f"Edge #{i + 1}")
         a = input_name("  Vertex 1: ")
         b = input_name("  Vertex 2: ")
-        w = input_weight("  Bobot   : ")
+        w = input_weight("  Weight  : ")
         status = graph.add_edge(a, b, w)
-        print("  Edge ditambahkan." if status == "OK" else "  Gagal: " + status)
+        print("  Edge added." if status == "OK" else "  Failed: " + status)
 
 
-# Menu Hapus Vertex
+# Delete Vertex Menu
 def menu_delete_vertex(graph):
-    name = input_name("Nama vertex yang dihapus: ")
+    name = input_name("Vertex to delete: ")
     if graph.delete_vertex(name):
-        print(f"Vertex '{name}' dan edge-nya dihapus.")
+        print(f"Vertex '{name}' and its edges deleted.")
     else:
-        print("Vertex tidak ditemukan.")
+        print("Vertex not found.")
 
 
-# Menu Hapus Edge
+# Delete Edge Menu
 def menu_delete_edge(graph):
     a = input_name("Vertex 1: ")
     b = input_name("Vertex 2: ")
     if graph.delete_edge(a, b):
-        print("Edge dihapus.")
+        print("Edge deleted.")
     else:
-        print("Edge tidak ditemukan.")
+        print("Edge not found.")
 
 
-# Menu Rute Terpendek
+# Shortest Route Menu
 def menu_shortest_path(graph):
     if graph.count_vertex() < 5:
-        print("Graph minimal harus punya 5 vertex.")
+        print("The graph must have at least 5 vertices.")
         return
-    start = input_name("Vertex asal  : ")
-    end = input_name("Vertex tujuan: ")
+    start = input_name("Origin vertex     : ")
+    end = input_name("Destination vertex: ")
     if graph.find_vertex(start) is None or graph.find_vertex(end) is None:
-        print("Vertex asal/tujuan tidak ditemukan.")
+        print("Origin/destination vertex not found.")
         return
 
     route, total = graph.shortest_path(start, end)
     if route is None:
-        print("Tidak ada jalur yang menghubungkan kedua vertex.")
+        print("No path connects the two vertices.")
         return
 
-    print("\n=== RUTE TERPENDEK ===")
+    print("\n=== SHORTEST ROUTE ===")
     print(" -> ".join(name for name, _ in route))
-    print("\nJarak antar vertex:")
+    print("\nDistance between vertices:")
     for i in range(1, len(route)):
         print(f"  {route[i - 1][0]} -> {route[i][0]} : {route[i][1]}")
-    print(f"\nTotal jarak: {total}")
+    print(f"\nTotal distance: {total}")
 
 
 # Main Program
 def main():
     graph = Graph()
     menu = {
-        "1": ("Tambah vertex", menu_add_vertex),
-        "2": ("Tambah edge", menu_add_edge),
-        "3": ("Hapus vertex", menu_delete_vertex),
-        "4": ("Hapus edge", menu_delete_edge),
-        "5": ("Tampilkan graph", lambda g: g.show()),
-        "6": ("Cari rute terpendek", menu_shortest_path),
-        "7": ("Muat data contoh (peta Norwegia)", load_sample),
+        "1": ("Add vertex", menu_add_vertex),
+        "2": ("Add edge", menu_add_edge),
+        "3": ("Delete vertex", menu_delete_vertex),
+        "4": ("Delete edge", menu_delete_edge),
+        "5": ("Show graph", lambda g: g.show()),
+        "6": ("Find shortest route", menu_shortest_path),
+        "7": ("Load sample data (Norway map)", load_sample),
     }
 
     while True:
-        print("\n===== GRAPH RUTE TERPENDEK =====")
+        print("\n===== SHORTEST ROUTE FINDER =====")
         for key, (label, _) in menu.items():
             print(f"{key}. {label}")
-        print("0. Keluar")
-        choice = input("Pilih menu: ").strip()
+        print("0. Exit")
+        choice = input("Select menu: ").strip()
 
         if choice == "0":
-            print("Program selesai.")
+            print("Program finished.")
             break
         if choice in menu:
             menu[choice][1](graph)
         else:
-            print("Pilihan tidak valid.")
+            print("Invalid choice.")
 
 
 if __name__ == "__main__":

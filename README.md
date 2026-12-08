@@ -1,39 +1,115 @@
-# Final-Task_Data_Structure
+<div align="center">
 
-Tugas Besar Struktur Data: pencarian rute terpendek antar daerah pada graph berbobot tidak berarah. Graph dibangun dengan **Multi Linked List**, dan rute dicari dengan algoritma **Greedy Shortest Path** (Dijkstra). Program berjalan di Command Line Interface (CLI) dan ditulis dengan Python.
+# 🗺️ Final-Task_Data_Structure
 
-![Peta Negara Norwegia](src/norway_map_graph.png)
+### Shortest Route Finder on a Weighted Graph Built with Multi Linked Lists
 
-Gambar di atas adalah data contoh yang disediakan program: 21 kota di Norwegia yang dihubungkan oleh 32 jalan, dengan bobot berupa jarak (km).
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
+![CLI](https://img.shields.io/badge/Interface-CLI-4D4D4D?logo=windowsterminal&logoColor=white)
+![Data Structure](https://img.shields.io/badge/Data%20Structure-Multi%20Linked%20List-orange)
+![Algorithm](https://img.shields.io/badge/Algorithm-Greedy%20Shortest%20Path-green)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)
 
-## Fitur
+A command-line app that finds the shortest route between two regions on a weighted, undirected graph.<br>
+The graph, stack, and route search are built from scratch on top of linked lists.
 
-- Tambah vertex (nama daerah bebas) dan edge berbobot secara dinamis.
-- Hapus vertex beserta semua edge yang terhubung, atau hapus satu edge.
-- Tampilkan seluruh graph dalam bentuk adjacency list.
-- Cari rute terpendek dari vertex asal ke vertex tujuan. Output berisi:
-  - urutan vertex yang dilalui,
-  - jarak antar vertex,
-  - total jarak.
-- Muat data contoh peta Norwegia untuk demo.
+</div>
 
-## Struktur Repository
+---
+
+## 📑 Table of Contents
+
+- [📖 Overview](#-overview)
+- [🌟 Highlights](#-highlights)
+- [🧰 Tech Stack](#-tech-stack)
+- [✨ Features](#-features)
+- [📁 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+- [🧭 Menu Overview](#-menu-overview)
+- [📝 Manual Input Guide](#-manual-input-guide)
+- [🧱 Data Structure Design](#-data-structure-design)
+- [🧠 Algorithm: Greedy Shortest Path](#-algorithm-greedy-shortest-path)
+- [📈 Complexity Analysis](#-complexity-analysis)
+- [🧪 Example Run](#-example-run)
+- [📊 Sample Data](#-sample-data)
+- [📚 References](#-references)
+
+---
+
+## 📖 Overview
+
+This is the final project for the **Data Structures** course at Telkom University Surabaya. The brief:
+
+- 🔗 Build a weighted graph with at least five vertices, using a **linked list** structure.
+- ➕ Let the user enter vertices, edges, and weights **dynamically**, with free-form region names.
+- 🧭 Take an origin and a destination, then find the shortest route with a **greedy shortest path** algorithm.
+- 🖥️ Print the route, the distance of each segment, and the total distance in the **CLI**.
+
+The app ships with a sample map of Norway: **21 cities** connected by **32 roads**, weighted by distance in km.
+
+![Norway Map](src/norway_map_graph.png)
+
+---
+
+## 🌟 Highlights
+
+- 🔗 **Graph from scratch.** Vertices and edges live in a hand-written multi linked list (adjacency list). No `dict` or matrix is used for the graph.
+- 🧠 **Greedy shortest path (Dijkstra).** A min-heap priority queue always expands the closest unvisited vertex.
+- 📚 **Stack-based route rebuild.** The route is traced back through `prev` pointers, pushed onto a stack, and popped in origin-to-destination order.
+- 🛠️ **Full graph editing.** Add or delete vertices and edges at runtime. Deleting a vertex also removes every edge pointing to it.
+- 🛡️ **Input validation.** Empty names, duplicates, self-loops, non-positive weights, unknown vertices, and unreachable destinations are all handled.
+- 📦 **Zero dependencies.** Runs on plain Python with only `heapq` from the standard library.
+- ✅ **Cross-checked results.** During development, the output was compared against NetworkX's Dijkstra for all 420 ordered origin–destination pairs in the sample map, with zero mismatches.
+
+---
+
+## 🧰 Tech Stack
+
+| Category | Details |
+|---|---|
+| 🐍 Language | Python 3.8+ |
+| 🔗 Data structures | Multi linked list (adjacency list), stack, priority queue (`heapq`) |
+| 🧠 Algorithm | Greedy shortest path (Dijkstra) |
+| 💻 Interface | Command Line Interface (CLI) |
+| 🗃️ Version control | Git & GitHub |
+| 📝 Documentation | Markdown, Mermaid diagrams |
+
+---
+
+## ✨ Features
+
+- ➕ Add vertices (any region name) and weighted edges dynamically.
+- 🗑️ Delete a vertex together with all of its edges, or delete a single edge.
+- 👀 Display the whole graph as an adjacency list.
+- 🧭 Find the shortest route from an origin to a destination. The output shows:
+  - 📍 the vertices along the route,
+  - 📏 the distance between each pair of consecutive vertices,
+  - 🏁 the total distance.
+- 📦 Load the Norway sample map for a quick demo.
+
+---
+
+## 📁 Project Structure
 
 ```
-Tubes/
-├── README.md
-├── graph_adt.py        # ADT: Edge, Vertex, Stack, PriorityQueue, Graph
-├── main.py             # Program utama (menu CLI) dan data contoh
-└── src/
-    └── norway_map_graph.png
+Final-Task_Data_Structure/
+├── 📄 README.md
+├── 🐍 graph_adt.py        # ADT: Edge, Vertex, Stack, PriorityQueue, Graph
+├── 🐍 main.py             # CLI menu and sample data
+└── 📂 src/
+    └── 🖼️ norway_map_graph.png
 ```
 
-## Kebutuhan
+---
 
-- Python 3.8 atau lebih baru.
-- Tidak ada library tambahan. Program hanya memakai `heapq` dari standard library.
+## 🚀 Getting Started
 
-## Cara Menjalankan
+**Requirements**
+
+- 🐍 Python 3.8 or newer.
+- 📦 No extra packages.
+
+**Run**
 
 ```bash
 git clone https://github.com/xenoo-droid/Final-Task_Data_Structure.git
@@ -41,194 +117,210 @@ cd Final-Task_Data_Structure
 python main.py
 ```
 
-Pastikan `graph_adt.py` dan `main.py` berada di folder yang sama, karena `main.py` meng-import class `Graph` dari `graph_adt.py`.
+> [!NOTE]
+> Keep `graph_adt.py` and `main.py` in the same folder. `main.py` imports the `Graph` class from `graph_adt.py`.
 
-## Menu Program
+---
 
-```
-===== GRAPH RUTE TERPENDEK =====
-1. Tambah vertex
-2. Tambah edge
-3. Hapus vertex
-4. Hapus edge
-5. Tampilkan graph
-6. Cari rute terpendek
-7. Muat data contoh (peta Norwegia)
-0. Keluar
-```
-
-| Menu | Keterangan |
-|---|---|
-| 1 | Masukkan jumlah vertex, lalu nama setiap daerah. Nama yang sudah ada ditolak. |
-| 2 | Masukkan jumlah edge, lalu untuk setiap edge: vertex 1, vertex 2, dan bobot. Edge otomatis dibuat dua arah. |
-| 3 | Menghapus vertex dan semua edge yang menuju vertex tersebut. |
-| 4 | Menghapus edge di kedua arah. |
-| 5 | Menampilkan setiap vertex beserta tetangga dan bobotnya. |
-| 6 | Masukkan vertex asal dan tujuan. Graph harus memiliki minimal 5 vertex. |
-| 7 | Memuat 21 vertex dan 32 edge peta Norwegia. |
-
-Aturan input:
-
-- Nama vertex tidak peka huruf besar/kecil (`bergen` sama dengan `Bergen`). Huruf khusus seperti `ø` dan `å` tetap harus diketik persis, misalnya `Tromsø`.
-- Bobot harus berupa angka lebih dari 0. Bilangan desimal diperbolehkan.
-- Edge ke vertex yang sama dan edge ganda ditolak.
-
-## Panduan Input Manual
-
-Bagian ini membahas cara membuat graph sendiri tanpa data contoh. Sebagai contoh, dipakai 6 daerah dan 8 jalan berikut (bobot dalam km):
+## 🧭 Menu Overview
 
 ```
-Kampus ──4── Kos ──9── Stasiun ──6── Terminal
-  │           │           │              │
-  7           2           3              10
-  │           │           │              │
-  └───────── Pasar ──5── Mall ───────────┘
+===== SHORTEST ROUTE FINDER =====
+1. Add vertex
+2. Add edge
+3. Delete vertex
+4. Delete edge
+5. Show graph
+6. Find shortest route
+7. Load sample data (Norway map)
+0. Exit
 ```
 
-### Langkah 1: Tambah vertex (menu 1)
+| Menu | | Description |
+|:---:|:---:|---|
+| `1` | ➕ | Enter how many vertices to add, then each region name. Duplicate names are rejected. |
+| `2` | 🔗 | Enter how many edges to add, then for each edge: vertex 1, vertex 2, and weight. Edges are created in both directions. |
+| `3` | 🗑️ | Delete a vertex and every edge connected to it. |
+| `4` | ✂️ | Delete an edge in both directions. |
+| `5` | 👀 | Show each vertex with its neighbors and weights. |
+| `6` | 🧭 | Enter an origin and a destination. The graph needs at least 5 vertices. |
+| `7` | 📦 | Load the 21 vertices and 32 edges of the Norway map. |
+| `0` | 🚪 | Exit the program. |
 
-Masukkan jumlah vertex, lalu nama setiap daerah satu per satu. Nama boleh mengandung spasi, misalnya `Mo i Rana`.
+> [!TIP]
+> **Input rules**
+> - Vertex names are case-insensitive (`bergen` matches `Bergen`). Special letters such as `ø` and `å` must still be typed exactly, for example `Tromsø`.
+> - Weights must be numbers greater than 0. Decimals are allowed.
+> - Self-loops and duplicate edges are rejected.
+
+---
+
+## 📝 Manual Input Guide
+
+This section shows how to build your own graph without the sample data. The example uses 6 places and 8 roads (weights in km):
+
+```mermaid
+graph LR
+    Campus ---|4| Dorm
+    Campus ---|7| Market
+    Dorm ---|2| Market
+    Dorm ---|9| Station
+    Market ---|5| Mall
+    Station ---|3| Mall
+    Station ---|6| Terminal
+    Mall ---|10| Terminal
+```
+
+### 1️⃣ Add vertices (menu 1)
+
+Enter the number of vertices, then each region name. Names may contain spaces, for example `Mo i Rana`.
 
 ```
-Pilih menu: 1
-Jumlah vertex yang akan ditambah: 6
-Nama daerah ke-1: Kampus
-Vertex 'Kampus' ditambahkan.
-Nama daerah ke-2: Kos
-Vertex 'Kos' ditambahkan.
-Nama daerah ke-3: Pasar
-Vertex 'Pasar' ditambahkan.
-Nama daerah ke-4: Stasiun
-Vertex 'Stasiun' ditambahkan.
-Nama daerah ke-5: Mall
-Vertex 'Mall' ditambahkan.
-Nama daerah ke-6: Terminal
-Vertex 'Terminal' ditambahkan.
+Select menu: 1
+Number of vertices to add: 6
+Region name #1: Campus
+Vertex 'Campus' added.
+Region name #2: Dorm
+Vertex 'Dorm' added.
+Region name #3: Market
+Vertex 'Market' added.
+Region name #4: Station
+Vertex 'Station' added.
+Region name #5: Mall
+Vertex 'Mall' added.
+Region name #6: Terminal
+Vertex 'Terminal' added.
 ```
 
-### Langkah 2: Tambah edge (menu 2)
+### 2️⃣ Add edges (menu 2)
 
-Masukkan jumlah edge. Untuk setiap edge, masukkan dua vertex yang dihubungkan dan bobotnya. Edge cukup diinput satu kali, karena program otomatis membuatnya dua arah. Kedua vertex harus sudah ditambahkan di langkah 1.
+Enter the number of edges. For each edge, enter the two vertices it connects and its weight.
+
+> [!IMPORTANT]
+> Enter each edge **once**. The program creates both directions automatically. Both vertices must already exist from step 1.
 
 ```
-Pilih menu: 2
-Jumlah edge yang akan ditambah: 8
-Edge ke-1
-  Vertex 1: Kampus
-  Vertex 2: Kos
-  Bobot   : 4
-  Edge ditambahkan.
-Edge ke-2
-  Vertex 1: Kampus
-  Vertex 2: Pasar
-  Bobot   : 7
-  Edge ditambahkan.
+Select menu: 2
+Number of edges to add: 8
+Edge #1
+  Vertex 1: Campus
+  Vertex 2: Dorm
+  Weight  : 4
+  Edge added.
+Edge #2
+  Vertex 1: Campus
+  Vertex 2: Market
+  Weight  : 7
+  Edge added.
 ...
-Edge ke-8
+Edge #8
   Vertex 1: Mall
   Vertex 2: Terminal
-  Bobot   : 10
-  Edge ditambahkan.
+  Weight  : 10
+  Edge added.
 ```
 
-Daftar edge lengkap untuk contoh ini:
+Full edge list for this example:
 
-| Edge ke- | Vertex 1 | Vertex 2 | Bobot |
-|---|---|---|---|
-| 1 | Kampus | Kos | 4 |
-| 2 | Kampus | Pasar | 7 |
-| 3 | Kos | Pasar | 2 |
-| 4 | Kos | Stasiun | 9 |
-| 5 | Pasar | Mall | 5 |
-| 6 | Stasiun | Mall | 3 |
-| 7 | Stasiun | Terminal | 6 |
+| Edge # | Vertex 1 | Vertex 2 | Weight |
+|:---:|---|---|:---:|
+| 1 | Campus | Dorm | 4 |
+| 2 | Campus | Market | 7 |
+| 3 | Dorm | Market | 2 |
+| 4 | Dorm | Station | 9 |
+| 5 | Market | Mall | 5 |
+| 6 | Station | Mall | 3 |
+| 7 | Station | Terminal | 6 |
 | 8 | Mall | Terminal | 10 |
 
-### Langkah 3: Cek graph (menu 5)
+### 3️⃣ Check the graph (menu 5)
 
-Pastikan semua vertex dan edge sudah sesuai sebelum mencari rute.
-
-```
-Pilih menu: 5
-Kampus -> Pasar(7), Kos(4)
-Kos -> Stasiun(9), Pasar(2), Kampus(4)
-Pasar -> Mall(5), Kos(2), Kampus(7)
-Stasiun -> Terminal(6), Mall(3), Kos(9)
-Mall -> Terminal(10), Stasiun(3), Pasar(5)
-Terminal -> Mall(10), Stasiun(6)
-```
-
-### Langkah 4: Cari rute terpendek (menu 6)
-
-Masukkan vertex asal dan vertex tujuan. Huruf besar/kecil tidak berpengaruh.
+Make sure every vertex and edge is correct before searching.
 
 ```
-Pilih menu: 6
-Vertex asal  : kampus
-Vertex tujuan: terminal
-
-=== RUTE TERPENDEK ===
-Kampus -> Kos -> Stasiun -> Terminal
-
-Jarak antar vertex:
-  Kampus -> Kos : 4
-  Kos -> Stasiun : 9
-  Stasiun -> Terminal : 6
-
-Total jarak: 19
+Select menu: 5
+Campus -> Market(7), Dorm(4)
+Dorm -> Station(9), Market(2), Campus(4)
+Market -> Mall(5), Dorm(2), Campus(7)
+Station -> Terminal(6), Mall(3), Dorm(9)
+Mall -> Terminal(10), Station(3), Market(5)
+Terminal -> Mall(10), Station(6)
 ```
 
-### Langkah 5 (opsional): Ubah graph lalu cari ulang
+### 4️⃣ Find the shortest route (menu 6)
 
-Graph bisa diubah kapan saja lewat menu 1 sampai 4. Contoh berikut menghapus jalan Kos - Stasiun, sehingga rute terpendek berpindah lewat Pasar dan Mall.
+Enter the origin and destination. Letter case does not matter.
 
 ```
-Pilih menu: 4
-Vertex 1: Kos
-Vertex 2: Stasiun
-Edge dihapus.
+Select menu: 6
+Origin vertex     : campus
+Destination vertex: terminal
 
-Pilih menu: 6
-Vertex asal  : Kampus
-Vertex tujuan: Terminal
+=== SHORTEST ROUTE ===
+Campus -> Dorm -> Station -> Terminal
 
-=== RUTE TERPENDEK ===
-Kampus -> Kos -> Pasar -> Mall -> Stasiun -> Terminal
+Distance between vertices:
+  Campus -> Dorm : 4
+  Dorm -> Station : 9
+  Station -> Terminal : 6
 
-Jarak antar vertex:
-  Kampus -> Kos : 4
-  Kos -> Pasar : 2
-  Pasar -> Mall : 5
-  Mall -> Stasiun : 3
-  Stasiun -> Terminal : 6
-
-Total jarak: 20
+Total distance: 19
 ```
 
-Menu 3 (hapus vertex) juga menghapus semua edge yang terhubung ke vertex tersebut. Jika vertex itu ditambahkan lagi, edge-nya harus diinput ulang lewat menu 2.
+### 5️⃣ (Optional) Edit the graph and search again
 
-### Pesan Kesalahan
+Menus 1 to 4 can change the graph at any time. Here, the Dorm – Station road is deleted, so the shortest route now goes through Market and Mall.
 
-| Kondisi | Pesan program | Yang harus dilakukan |
+```
+Select menu: 4
+Vertex 1: Dorm
+Vertex 2: Station
+Edge deleted.
+
+Select menu: 6
+Origin vertex     : Campus
+Destination vertex: Terminal
+
+=== SHORTEST ROUTE ===
+Campus -> Dorm -> Market -> Mall -> Station -> Terminal
+
+Distance between vertices:
+  Campus -> Dorm : 4
+  Dorm -> Market : 2
+  Market -> Mall : 5
+  Mall -> Station : 3
+  Station -> Terminal : 6
+
+Total distance: 20
+```
+
+> [!WARNING]
+> Menu 3 (delete vertex) also deletes every edge connected to that vertex. If you add the vertex back, enter its edges again through menu 2.
+
+### 🚨 Error Messages
+
+| Situation | Program message | ✅ What to do |
 |---|---|---|
-| Nama vertex sudah ada | `Vertex 'kos' sudah ada.` | Pakai nama lain. Ingat, `kos` dan `Kos` dianggap sama. |
-| Nama kosong | `Nama tidak boleh kosong.` | Ketik nama lalu tekan Enter. |
-| Vertex pada edge belum ada | `Gagal: Vertex tidak ditemukan.` | Tambahkan vertex dulu lewat menu 1. |
-| Edge ke vertex yang sama | `Gagal: Edge tidak boleh ke vertex yang sama.` | Pilih dua vertex yang berbeda. |
-| Edge sudah ada | `Gagal: Edge sudah ada.` | Hapus edge lama lewat menu 4 jika bobot ingin diganti. |
-| Bobot bukan angka atau tidak lebih dari 0 | `Bobot harus angka lebih dari 0.` | Program meminta ulang. Masukkan angka positif. |
-| Vertex kurang dari 5 saat mencari rute | `Graph minimal harus punya 5 vertex.` | Tambah vertex lewat menu 1. |
-| Vertex asal/tujuan tidak ada | `Vertex asal/tujuan tidak ditemukan.` | Cek nama lewat menu 5. |
-| Tidak ada jalan yang menghubungkan | `Tidak ada jalur yang menghubungkan kedua vertex.` | Tambah edge yang menyambungkan kedua bagian graph. |
+| ❌ Vertex name already exists | `Vertex 'Kos' already exists.` | Use another name. `kos` and `Kos` count as the same name. |
+| ❌ Empty name | `Name cannot be empty.` | Type a name, then press Enter. |
+| ❌ Edge uses an unknown vertex | `Failed: Vertex not found.` | Add the vertex first through menu 1. |
+| ❌ Edge from a vertex to itself | `Failed: An edge cannot connect a vertex to itself.` | Pick two different vertices. |
+| ❌ Edge already exists | `Failed: Edge already exists.` | To change its weight, delete the edge through menu 4 and add it again. |
+| ❌ Weight is not a number or not above 0 | `Weight must be a number greater than 0.` | The program asks again. Enter a positive number. |
+| ❌ Fewer than 5 vertices when searching | `The graph must have at least 5 vertices.` | Add vertices through menu 1. |
+| ❌ Unknown origin or destination | `Origin/destination vertex not found.` | Check the names through menu 5. |
+| ❌ No road connects the two vertices | `No path connects the two vertices.` | Add an edge that links both parts of the graph. |
 
-## Struktur Data
+---
 
-### Multi Linked List
+## 🧱 Data Structure Design
 
-Graph disimpan sebagai multi linked list (adjacency list):
+### 🔗 Multi Linked List
 
-- **List vertex**: single linked list. `Graph.first` menunjuk vertex pertama, dan setiap `Vertex` menunjuk vertex berikutnya lewat `next`.
-- **List edge**: setiap `Vertex` memiliki single linked list edge sendiri yang dimulai dari `first_edge`. Setiap `Edge` menyimpan vertex tujuan, bobot, dan `next`.
+The graph is stored as a multi linked list (adjacency list):
+
+- 📋 **Vertex list**: a singly linked list. `Graph.first` points to the first vertex, and each `Vertex` points to the next one through `next`.
+- 🔗 **Edge lists**: each `Vertex` owns its own singly linked list of edges, starting at `first_edge`. Each `Edge` stores the target vertex, the weight, and `next`.
 
 ```
 Graph.first
@@ -243,86 +335,180 @@ Graph.first
   ...
 ```
 
-Edge baru disisipkan di awal list (insert first), sehingga urutan tetangga yang tampil terbalik dari urutan input.
+> [!NOTE]
+> New edges are inserted at the head of the list (insert first), so neighbors are displayed in reverse input order.
 
-### Tipe Bentukan
+### 🧩 Data Types
 
-| Class | Atribut | Fungsi |
+| Class | Attributes | Role |
 |---|---|---|
-| `Edge` | `vertex`, `weight`, `next` | Elemen list edge |
-| `Vertex` | `name`, `first_edge`, `next`, `dist`, `prev`, `visited` | Elemen list vertex. `dist`, `prev`, dan `visited` dipakai saat mencari rute. |
-| `Stack` | `items` | Menyusun urutan rute dari asal ke tujuan |
-| `PriorityQueue` | `queue`, `index` | Memilih vertex dengan jarak sementara terkecil (berbasis `heapq`) |
-| `Graph` | `first` | ADT graph dan semua operasinya |
+| 🔗 `Edge` | `vertex`, `weight`, `next` | Node of an edge list |
+| 📍 `Vertex` | `name`, `first_edge`, `next`, `dist`, `prev`, `visited` | Node of the vertex list. `dist`, `prev`, and `visited` are used by the route search. |
+| 📚 `Stack` | `items` | Rebuilds the route in origin-to-destination order |
+| 🎯 `PriorityQueue` | `queue`, `index` | Returns the vertex with the smallest tentative distance (`heapq`-based) |
+| 🗺️ `Graph` | `first` | Graph ADT and all of its operations |
 
-### Operasi pada `Graph`
+### 🔧 `Graph` Operations
 
-| Method | Keterangan |
+| Method | Description |
 |---|---|
-| `find_vertex(name)` | Mencari vertex berdasarkan nama |
-| `add_vertex(name)` | Menambah vertex di akhir list vertex |
-| `delete_vertex(name)` | Menghapus vertex dan semua edge yang terhubung |
-| `find_edge(v_from, v_to)` | Mencari edge dari satu vertex ke vertex lain |
-| `add_edge(name1, name2, weight)` | Menambah edge tidak berarah (dua arah) |
-| `delete_edge(name1, name2)` | Menghapus edge di kedua arah |
-| `count_vertex()` | Menghitung jumlah vertex |
-| `show()` | Menampilkan graph |
-| `shortest_path(start_name, end_name)` | Mengembalikan rute terpendek dan total jarak |
+| `find_vertex(name)` | 🔍 Find a vertex by name |
+| `add_vertex(name)` | ➕ Append a vertex to the vertex list |
+| `delete_vertex(name)` | 🗑️ Delete a vertex and every connected edge |
+| `find_edge(v_from, v_to)` | 🔍 Find the edge from one vertex to another |
+| `add_edge(name1, name2, weight)` | 🔗 Add an undirected edge (both directions) |
+| `delete_edge(name1, name2)` | ✂️ Delete an edge in both directions |
+| `count_vertex()` | 🔢 Count the vertices |
+| `show()` | 👀 Print the graph |
+| `shortest_path(start_name, end_name)` | 🧭 Return the shortest route and its total distance |
 
-## Algoritma Greedy Shortest Path
+---
 
-1. Set `dist` semua vertex ke tak hingga, lalu set `dist` vertex asal ke 0.
-2. Masukkan vertex asal ke priority queue.
-3. Ambil vertex dengan `dist` terkecil dari priority queue. Langkah ini adalah pilihan greedy.
-4. Untuk setiap tetangga yang belum dikunjungi, hitung `dist` baru melalui vertex tersebut. Jika lebih kecil, perbarui `dist` dan `prev`, lalu masukkan tetangga ke priority queue.
-5. Ulangi langkah 3 dan 4 sampai vertex tujuan diambil atau priority queue kosong.
-6. Telusuri `prev` dari vertex tujuan ke vertex asal sambil melakukan push ke stack. Pop stack untuk mendapatkan urutan rute dari asal ke tujuan.
+## 🧠 Algorithm: Greedy Shortest Path
 
-Jika vertex tujuan tidak dapat dicapai, program menampilkan pesan bahwa tidak ada jalur.
+1. 🔄 Set `dist` of every vertex to infinity, then set `dist` of the origin to 0.
+2. 📥 Put the origin into the priority queue.
+3. 🎯 Take the vertex with the smallest `dist` from the priority queue. This is the **greedy choice**.
+4. 🔁 For each unvisited neighbor, compute the distance through the current vertex. If it is shorter, update `dist` and `prev`, then put the neighbor into the priority queue.
+5. ⏭️ Repeat steps 3 and 4 until the destination is taken or the priority queue is empty.
+6. 📚 Follow `prev` from the destination back to the origin, pushing each vertex onto a stack. Pop the stack to get the route from origin to destination.
 
-## Contoh Penggunaan
+```mermaid
+flowchart TD
+    A([Start]) --> B["Set dist of all vertices = ∞<br/>dist of origin = 0"]
+    B --> C[Enqueue origin into the priority queue]
+    C --> D{Priority queue empty?}
+    D -- Yes --> X([No path])
+    D -- No --> E[Dequeue vertex u with the smallest dist]
+    E --> F{u already visited?}
+    F -- Yes --> D
+    F -- No --> G[Mark u as visited]
+    G --> H{u = destination?}
+    H -- Yes --> I[Follow prev from destination, push onto stack]
+    I --> J[Pop stack to get the route order]
+    J --> K([Print route and total distance])
+    H -- No --> L["Relax neighbors of u:<br/>if the new dist is shorter,<br/>update dist and prev, then enqueue"]
+    L --> D
+```
 
-Input: menu `7`, lalu menu `6` dengan asal `Bergen` dan tujuan `Hamar`.
+> [!NOTE]
+> **Why the greedy choice works:** all weights are positive (the program enforces weight > 0). Once a vertex leaves the priority queue, no later path can reach it with a shorter distance. A naive greedy that always takes the cheapest next edge does not have this guarantee. From Bergen, the cheapest edge leads to Førde (175), yet the shortest route to Hamar goes through Lillehammer.
+
+---
+
+## 📈 Complexity Analysis
+
+`V` = number of vertices, `E` = number of edges, `deg(v)` = number of edges at vertex `v`.
+
+### Graph operations
+
+| Operation | Time | Why |
+|---|:---:|---|
+| `find_vertex` | `O(V)` | Linear walk through the vertex list |
+| `add_vertex` | `O(V)` | Duplicate check, then a walk to the tail |
+| `delete_vertex` | `O(V + E)` | Every edge list is scanned to remove edges pointing to the vertex |
+| `find_edge` | `O(deg(v))` | Walk through one edge list |
+| `add_edge` | `O(V + deg(v))` | Two vertex lookups and a duplicate check. The insert itself is `O(1)` (insert first). |
+| `delete_edge` | `O(V + deg(u) + deg(v))` | Two vertex lookups, then removal from both edge lists |
+| `count_vertex` | `O(V)` | Walk through the vertex list |
+| `show` | `O(V + E)` | Visit every vertex and every edge |
+
+### Helper structures
+
+| Operation | Time |
+|---|:---:|
+| `Stack.push` / `Stack.pop` | `O(1)` amortized |
+| `PriorityQueue.enqueue` / `dequeue` | `O(log n)` |
+
+### Shortest path
+
+| Phase | Time |
+|---|:---:|
+| Lookups and reset | `O(V)` |
+| Main loop (binary heap with lazy deletion) | `O((V + E) log V)` |
+| Route rebuild with the stack | `O(V)` |
+| **Total** | **`O((V + E) log V)`** |
+
+Each vertex is expanded once, so each stored edge node is relaxed at most once. The heap therefore receives at most `2E + 1` entries, which is `O(E)`. Since `log E ≤ 2 log V`, the bound simplifies to `O((V + E) log V)`.
+
+### Space
+
+| Structure | Space |
+|---|:---:|
+| Graph (vertex list + edge lists) | `O(V + E)`. Each undirected edge is stored as 2 edge nodes. |
+| Priority queue | `O(E)` |
+| Stack | `O(V)` |
+
+### Adjacency list vs adjacency matrix
+
+| | Adjacency list (this project) | Adjacency matrix |
+|---|:---:|:---:|
+| Space | `O(V + E)` | `O(V²)` |
+| Visit all neighbors of `v` | `O(deg(v))` | `O(V)` |
+| Check whether an edge exists | `O(deg(v))` | `O(1)` |
+| Norway sample (21 vertices, 32 edges) | 21 vertex nodes + 64 edge nodes | 441 cells |
+
+Road maps are sparse, so the adjacency list uses less memory, and the shortest path search only visits edges that actually exist.
+
+---
+
+## 🧪 Example Run
+
+Input: menu `7`, then menu `6` with origin `Bergen` and destination `Hamar`.
 
 ```
-=== RUTE TERPENDEK ===
+Select menu: 7
+Sample data loaded: 21 vertices, 32 edges.
+
+Select menu: 6
+Origin vertex     : Bergen
+Destination vertex: Hamar
+
+=== SHORTEST ROUTE ===
 Bergen -> Lillehammer -> Hamar
 
-Jarak antar vertex:
+Distance between vertices:
   Bergen -> Lillehammer : 430
   Lillehammer -> Hamar : 60
 
-Total jarak: 490
+Total distance: 490
 ```
 
-### Proses Pencarian
+### 🔍 Search Trace
 
-| Step | Vertex diambil (dist) | Perubahan `dist` |
-|---|---|---|
+| Step | Vertex taken (dist) | `dist` updates |
+|:---:|---|---|
 | 1 | Bergen (0) | Førde 175, Stavanger 210, Lillehammer 430, Drammen 440 |
 | 2 | Førde (175) | Ålesund 385 |
 | 3 | Stavanger (210) | Kristiansand 445 |
 | 4 | Ålesund (385) | Molde 470 |
 | 5 | Lillehammer (430) | Hamar 490, Oslo 615, Røros 675, Trondheim 745 |
-| 6 | Drammen (440) | Oslo 615 menjadi 483, Skien 540, Fredrikstad 545 |
-| 7 | Kristiansand (445) | Tidak ada perubahan |
-| 8 | Molde (470) | Trondheim 745 menjadi 690 |
-| 9 | Oslo (483) | Tidak ada perubahan. Jalur Oslo ke Hamar (609) lebih panjang dari 490. |
-| 10 | Hamar (490) | Vertex tujuan tercapai, pencarian berhenti |
+| 6 | Drammen (440) | 🔄 Oslo 615 → 483, Skien 540, Fredrikstad 545 |
+| 7 | Kristiansand (445) | No change |
+| 8 | Molde (470) | 🔄 Trondheim 745 → 690 |
+| 9 | Oslo (483) | No change. The Oslo → Hamar path (609) is longer than 490. |
+| 10 | 🏁 Hamar (490) | ✅ Destination reached, search stops |
 
-Penyusunan rute dengan stack:
+📚 Route rebuild with the stack:
 
 ```
 push: Hamar, Lillehammer, Bergen
-pop : Bergen      -> jarak 0
-pop : Lillehammer -> jarak 430
-pop : Hamar       -> jarak 60
+pop : Bergen      -> distance 0
+pop : Lillehammer -> distance 430
+pop : Hamar       -> distance 60
 ```
 
-## Data Contoh
+---
 
-| Edge | Bobot | Edge | Bobot |
-|---|---|---|---|
+## 📊 Sample Data
+
+<details>
+<summary>🇳🇴 Click to show the 32 edges of the Norway map</summary>
+
+<br>
+
+| Edge | Weight | Edge | Weight |
+|---|:---:|---|:---:|
 | Alta - Kirkenes | 465 | Røros - Hamar | 260 |
 | Alta - Tromsø | 300 | Førde - Lillehammer | 340 |
 | Tromsø - Narvik | 235 | Førde - Bergen | 175 |
@@ -340,6 +526,10 @@ pop : Hamar       -> jarak 60
 | Oslo - Fredrikstad | 90 | Skien - Fredrikstad | 145 |
 | Skien - Kristiansand | 210 | Stavanger - Kristiansand | 235 |
 
-## Referensi
+</details>
 
-- Materi praktikum: [rfirmn/python-data-structure](https://github.com/rfirmn/python-data-structure), modul Stack, Queue, Multi Linked List, dan Graph.
+---
+
+## 📚 References
+
+- 📘 Course material: [rfirmn/python-data-structure](https://github.com/rfirmn/python-data-structure), modules on Stack, Queue, Multi Linked List, and Graph.

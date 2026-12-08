@@ -1,7 +1,7 @@
 import heapq
 
 
-# Tipe bentukan Edge
+# Edge Type
 class Edge:
     def __init__(self, vertex, weight):
         self.vertex = vertex
@@ -9,7 +9,7 @@ class Edge:
         self.next = None
 
 
-# Tipe bentukan Vertex
+# Vertex Type
 class Vertex:
     def __init__(self, name):
         self.name = name
@@ -20,7 +20,7 @@ class Vertex:
         self.visited = False
 
 
-# Tipe bentukan Stack
+# Stack Type
 class Stack:
     def __init__(self):
         self.items = []
@@ -38,7 +38,7 @@ class Stack:
         return len(self.items) == 0
 
 
-# Tipe bentukan Priority Queue
+# Priority Queue Type
 class PriorityQueue:
     def __init__(self):
         self.queue = []
@@ -59,7 +59,7 @@ class PriorityQueue:
         return len(self.queue) == 0
 
 
-# Tipe bentukan Graph
+# Graph Type
 class Graph:
     def __init__(self):
         self.first = None
@@ -142,13 +142,13 @@ class Graph:
         v1 = self.find_vertex(name1)
         v2 = self.find_vertex(name2)
         if v1 is None or v2 is None:
-            return "Vertex tidak ditemukan."
+            return "Vertex not found."
         if v1 == v2:
-            return "Edge tidak boleh ke vertex yang sama."
+            return "An edge cannot connect a vertex to itself."
         if weight <= 0:
-            return "Bobot harus lebih dari 0."
+            return "Weight must be greater than 0."
         if self.find_edge(v1, v2) is not None:
-            return "Edge sudah ada."
+            return "Edge already exists."
         self._insert_edge(v1, v2, weight)
         self._insert_edge(v2, v1, weight)
         return "OK"
@@ -176,7 +176,7 @@ class Graph:
     # Show Graph
     def show(self):
         if self.first is None:
-            print("Graph kosong.")
+            print("Graph is empty.")
             return
         p = self.first
         while p is not None:
