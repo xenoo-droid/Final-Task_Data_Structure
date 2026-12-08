@@ -73,6 +73,154 @@ Aturan input:
 - Bobot harus berupa angka lebih dari 0. Bilangan desimal diperbolehkan.
 - Edge ke vertex yang sama dan edge ganda ditolak.
 
+## Panduan Input Manual
+
+Bagian ini membahas cara membuat graph sendiri tanpa data contoh. Sebagai contoh, dipakai 6 daerah dan 8 jalan berikut (bobot dalam km):
+
+```
+Kampus ──4── Kos ──9── Stasiun ──6── Terminal
+  │           │           │              │
+  7           2           3              10
+  │           │           │              │
+  └───────── Pasar ──5── Mall ───────────┘
+```
+
+### Langkah 1: Tambah vertex (menu 1)
+
+Masukkan jumlah vertex, lalu nama setiap daerah satu per satu. Nama boleh mengandung spasi, misalnya `Mo i Rana`.
+
+```
+Pilih menu: 1
+Jumlah vertex yang akan ditambah: 6
+Nama daerah ke-1: Kampus
+Vertex 'Kampus' ditambahkan.
+Nama daerah ke-2: Kos
+Vertex 'Kos' ditambahkan.
+Nama daerah ke-3: Pasar
+Vertex 'Pasar' ditambahkan.
+Nama daerah ke-4: Stasiun
+Vertex 'Stasiun' ditambahkan.
+Nama daerah ke-5: Mall
+Vertex 'Mall' ditambahkan.
+Nama daerah ke-6: Terminal
+Vertex 'Terminal' ditambahkan.
+```
+
+### Langkah 2: Tambah edge (menu 2)
+
+Masukkan jumlah edge. Untuk setiap edge, masukkan dua vertex yang dihubungkan dan bobotnya. Edge cukup diinput satu kali, karena program otomatis membuatnya dua arah. Kedua vertex harus sudah ditambahkan di langkah 1.
+
+```
+Pilih menu: 2
+Jumlah edge yang akan ditambah: 8
+Edge ke-1
+  Vertex 1: Kampus
+  Vertex 2: Kos
+  Bobot   : 4
+  Edge ditambahkan.
+Edge ke-2
+  Vertex 1: Kampus
+  Vertex 2: Pasar
+  Bobot   : 7
+  Edge ditambahkan.
+...
+Edge ke-8
+  Vertex 1: Mall
+  Vertex 2: Terminal
+  Bobot   : 10
+  Edge ditambahkan.
+```
+
+Daftar edge lengkap untuk contoh ini:
+
+| Edge ke- | Vertex 1 | Vertex 2 | Bobot |
+|---|---|---|---|
+| 1 | Kampus | Kos | 4 |
+| 2 | Kampus | Pasar | 7 |
+| 3 | Kos | Pasar | 2 |
+| 4 | Kos | Stasiun | 9 |
+| 5 | Pasar | Mall | 5 |
+| 6 | Stasiun | Mall | 3 |
+| 7 | Stasiun | Terminal | 6 |
+| 8 | Mall | Terminal | 10 |
+
+### Langkah 3: Cek graph (menu 5)
+
+Pastikan semua vertex dan edge sudah sesuai sebelum mencari rute.
+
+```
+Pilih menu: 5
+Kampus -> Pasar(7), Kos(4)
+Kos -> Stasiun(9), Pasar(2), Kampus(4)
+Pasar -> Mall(5), Kos(2), Kampus(7)
+Stasiun -> Terminal(6), Mall(3), Kos(9)
+Mall -> Terminal(10), Stasiun(3), Pasar(5)
+Terminal -> Mall(10), Stasiun(6)
+```
+
+### Langkah 4: Cari rute terpendek (menu 6)
+
+Masukkan vertex asal dan vertex tujuan. Huruf besar/kecil tidak berpengaruh.
+
+```
+Pilih menu: 6
+Vertex asal  : kampus
+Vertex tujuan: terminal
+
+=== RUTE TERPENDEK ===
+Kampus -> Kos -> Stasiun -> Terminal
+
+Jarak antar vertex:
+  Kampus -> Kos : 4
+  Kos -> Stasiun : 9
+  Stasiun -> Terminal : 6
+
+Total jarak: 19
+```
+
+### Langkah 5 (opsional): Ubah graph lalu cari ulang
+
+Graph bisa diubah kapan saja lewat menu 1 sampai 4. Contoh berikut menghapus jalan Kos - Stasiun, sehingga rute terpendek berpindah lewat Pasar dan Mall.
+
+```
+Pilih menu: 4
+Vertex 1: Kos
+Vertex 2: Stasiun
+Edge dihapus.
+
+Pilih menu: 6
+Vertex asal  : Kampus
+Vertex tujuan: Terminal
+
+=== RUTE TERPENDEK ===
+Kampus -> Kos -> Pasar -> Mall -> Stasiun -> Terminal
+
+Jarak antar vertex:
+  Kampus -> Kos : 4
+  Kos -> Pasar : 2
+  Pasar -> Mall : 5
+  Mall -> Stasiun : 3
+  Stasiun -> Terminal : 6
+
+Total jarak: 20
+```
+
+Menu 3 (hapus vertex) juga menghapus semua edge yang terhubung ke vertex tersebut. Jika vertex itu ditambahkan lagi, edge-nya harus diinput ulang lewat menu 2.
+
+### Pesan Kesalahan
+
+| Kondisi | Pesan program | Yang harus dilakukan |
+|---|---|---|
+| Nama vertex sudah ada | `Vertex 'kos' sudah ada.` | Pakai nama lain. Ingat, `kos` dan `Kos` dianggap sama. |
+| Nama kosong | `Nama tidak boleh kosong.` | Ketik nama lalu tekan Enter. |
+| Vertex pada edge belum ada | `Gagal: Vertex tidak ditemukan.` | Tambahkan vertex dulu lewat menu 1. |
+| Edge ke vertex yang sama | `Gagal: Edge tidak boleh ke vertex yang sama.` | Pilih dua vertex yang berbeda. |
+| Edge sudah ada | `Gagal: Edge sudah ada.` | Hapus edge lama lewat menu 4 jika bobot ingin diganti. |
+| Bobot bukan angka atau tidak lebih dari 0 | `Bobot harus angka lebih dari 0.` | Program meminta ulang. Masukkan angka positif. |
+| Vertex kurang dari 5 saat mencari rute | `Graph minimal harus punya 5 vertex.` | Tambah vertex lewat menu 1. |
+| Vertex asal/tujuan tidak ada | `Vertex asal/tujuan tidak ditemukan.` | Cek nama lewat menu 5. |
+| Tidak ada jalan yang menghubungkan | `Tidak ada jalur yang menghubungkan kedua vertex.` | Tambah edge yang menyambungkan kedua bagian graph. |
+
 ## Struktur Data
 
 ### Multi Linked List
