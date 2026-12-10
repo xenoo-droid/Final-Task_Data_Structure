@@ -1,3 +1,5 @@
+import sys
+
 from graph_adt import Graph
 
 # Norway Map Sample Data
@@ -57,6 +59,55 @@ def input_weight(prompt):
         print("Weight must be a number greater than 0.")
 
 
+# Print Box
+def print_box(title, lines):
+    width = max(len(title), *(len(line) for line in lines)) + 4
+    print("╔" + "═" * width + "╗")
+    print("║" + title.center(width) + "║")
+    print("╠" + "═" * width + "╣")
+    for line in lines:
+        print("║  " + line.ljust(width - 2) + "║")
+    print("╚" + "═" * width + "╝")
+
+
+# Table Border
+def table_border(widths, left, middle, end):
+    return left + middle.join("─" * (w + 2) for w in widths) + end
+
+
+# Table Row
+def table_row(cells, widths, right):
+    parts = []
+    for i, (cell, w) in enumerate(zip(cells, widths)):
+        text = str(cell).rjust(w) if i in right else str(cell).ljust(w)
+        parts.append(f" {text} ")
+    return "│" + "│".join(parts) + "│"
+
+
+# Print Table
+def print_table(headers, rows, right=(), footer=None):
+    widths = [max(len(str(cell)) for cell in column) for column in zip(headers, *rows)]
+    if footer is not None:
+        widths[-1] = max(widths[-1], len(str(footer[1])))
+
+    print(table_border(widths, "┌", "┬", "┐"))
+    print(table_row(headers, widths, right))
+    print(table_border(widths, "├", "┼", "┤"))
+    for cells in rows:
+        print(table_row(cells, widths, right))
+
+    if footer is None:
+        print(table_border(widths, "└", "┴", "┘"))
+        return
+
+    span = sum(w + 3 for w in widths[:-1]) - 1
+    last = widths[-1] + 2
+    label, value = footer
+    print(table_border(widths[:-1], "├", "┴", "┼") + "─" * last + "┤")
+    print("│" + f" {label}".ljust(span) + "│" + f" {str(value).rjust(widths[-1])} " + "│")
+    print("└" + "─" * span + "┴" + "─" * last + "┘")
+
+
 # Add Vertex Menu
 def menu_add_vertex(graph):
     n = int(input_weight("Number of vertices to add: "))
@@ -99,6 +150,20 @@ def menu_delete_edge(graph):
         print("Edge not found.")
 
 
+# Show Graph Menu
+def menu_show_graph(graph):
+    data = graph.adjacency()
+    if not data:
+        print("Graph is empty.")
+        return
+    rows = []
+    for name, neighbors in data:
+        items = [f"{n}({w})" for n, w in neighbors] or ["-"]
+        for i in range(0, len(items), 3):
+            rows.append((name if i == 0 else "", ", ".join(items[i:i + 3])))
+    print_table(("Vertex", "Neighbors (weight)"), rows)
+
+
 # Shortest Route Menu
 def menu_shortest_path(graph):
     if graph.count_vertex() < 5:
@@ -115,32 +180,28 @@ def menu_shortest_path(graph):
         print("No path connects the two vertices.")
         return
 
-    print("\n=== SHORTEST ROUTE ===")
-    print(" -> ".join(name for name, _ in route))
-    print("\nDistance between vertices:")
-    for i in range(1, len(route)):
-        print(f"  {route[i - 1][0]} -> {route[i][0]} : {route[i][1]}")
-    print(f"\nTotal distance: {total}")
+    print("\nRoute: " + " → ".join(name for name, _ in route))
+    rows = [(i, route[i - 1][0], route[i][0], route[i][1]) for i in range(1, len(route))]
+    print_table(("No", "From", "To", "Distance"), rows, right=(0, 3), footer=("Total distance", total))
 
 
 # Main Program
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     graph = Graph()
     menu = {
         "1": ("Add vertex", menu_add_vertex),
         "2": ("Add edge", menu_add_edge),
         "3": ("Delete vertex", menu_delete_vertex),
         "4": ("Delete edge", menu_delete_edge),
-        "5": ("Show graph", lambda g: g.show()),
+        "5": ("Show graph", menu_show_graph),
         "6": ("Find shortest route", menu_shortest_path),
         "7": ("Load sample data (Norway map)", load_sample),
     }
 
     while True:
-        print("\n===== SHORTEST ROUTE FINDER =====")
-        for key, (label, _) in menu.items():
-            print(f"{key}. {label}")
-        print("0. Exit")
+        print()
+        print_box("SHORTEST ROUTE FINDER", [f"{key}. {label}" for key, (label, _) in menu.items()] + ["0. Exit"])
         choice = input("Select menu: ").strip()
 
         if choice == "0":

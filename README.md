@@ -58,7 +58,8 @@ The app ships with a sample map of Norway: **21 cities** connected by **32 roads
 - 📚 **Stack-based route rebuild.** The route is traced back through `prev` pointers, pushed onto a stack, and popped in origin-to-destination order.
 - 🛠️ **Full graph editing.** Add or delete vertices and edges at runtime. Deleting a vertex also removes every edge pointing to it.
 - 🛡️ **Input validation.** Empty names, duplicates, self-loops, non-positive weights, unknown vertices, and unreachable destinations are all handled.
-- 📦 **Zero dependencies.** Runs on plain Python with only `heapq` from the standard library.
+- 🖥️ **Clean terminal tables.** The menu, the graph, and the route are drawn as box-drawing tables with plain f-strings. Column widths adjust to the longest name.
+- 📦 **Zero dependencies.** Runs on plain Python with only `heapq` and `sys` from the standard library.
 - ✅ **Cross-checked results.** During development, the output was compared against NetworkX's Dijkstra for all 420 ordered origin–destination pairs in the sample map, with zero mismatches.
 
 ---
@@ -95,7 +96,7 @@ The app ships with a sample map of Norway: **21 cities** connected by **32 roads
 Final-Task_Data_Structure/
 ├── 📄 README.md
 ├── 🐍 graph_adt.py        # ADT: Edge, Vertex, Stack, PriorityQueue, Graph
-├── 🐍 main.py             # CLI menu and sample data
+├── 🐍 main.py             # CLI menu, table output, and sample data
 └── 📂 src/
     └── 🖼️ norway_map_graph.png
 ```
@@ -125,15 +126,18 @@ python main.py
 ## 🧭 Menu Overview
 
 ```
-===== SHORTEST ROUTE FINDER =====
-1. Add vertex
-2. Add edge
-3. Delete vertex
-4. Delete edge
-5. Show graph
-6. Find shortest route
-7. Load sample data (Norway map)
-0. Exit
+╔════════════════════════════════════╗
+║       SHORTEST ROUTE FINDER        ║
+╠════════════════════════════════════╣
+║  1. Add vertex                     ║
+║  2. Add edge                       ║
+║  3. Delete vertex                  ║
+║  4. Delete edge                    ║
+║  5. Show graph                     ║
+║  6. Find shortest route            ║
+║  7. Load sample data (Norway map)  ║
+║  0. Exit                           ║
+╚════════════════════════════════════╝
 ```
 
 | Menu | | Description |
@@ -142,7 +146,7 @@ python main.py
 | `2` | 🔗 | Enter how many edges to add, then for each edge: vertex 1, vertex 2, and weight. Edges are created in both directions. |
 | `3` | 🗑️ | Delete a vertex and every edge connected to it. |
 | `4` | ✂️ | Delete an edge in both directions. |
-| `5` | 👀 | Show each vertex with its neighbors and weights. |
+| `5` | 👀 | Show a table of each vertex with its neighbors and weights. |
 | `6` | 🧭 | Enter an origin and a destination. The graph needs at least 5 vertices. |
 | `7` | 📦 | Load the 21 vertices and 32 edges of the Norway map. |
 | `0` | 🚪 | Exit the program. |
@@ -239,13 +243,19 @@ Make sure every vertex and edge is correct before searching.
 
 ```
 Select menu: 5
-Campus -> Market(7), Dorm(4)
-Dorm -> Station(9), Market(2), Campus(4)
-Market -> Mall(5), Dorm(2), Campus(7)
-Station -> Terminal(6), Mall(3), Dorm(9)
-Mall -> Terminal(10), Station(3), Market(5)
-Terminal -> Mall(10), Station(6)
+┌──────────┬─────────────────────────────────────┐
+│ Vertex   │ Neighbors (weight)                  │
+├──────────┼─────────────────────────────────────┤
+│ Campus   │ Market(7), Dorm(4)                  │
+│ Dorm     │ Station(9), Market(2), Campus(4)    │
+│ Market   │ Mall(5), Dorm(2), Campus(7)         │
+│ Station  │ Terminal(6), Mall(3), Dorm(9)       │
+│ Mall     │ Terminal(10), Station(3), Market(5) │
+│ Terminal │ Mall(10), Station(6)                │
+└──────────┴─────────────────────────────────────┘
 ```
+
+A vertex with more than three neighbors continues on the next line, with the Vertex cell left blank.
 
 ### 4️⃣ Find the shortest route (menu 6)
 
@@ -256,16 +266,19 @@ Select menu: 6
 Origin vertex     : campus
 Destination vertex: terminal
 
-=== SHORTEST ROUTE ===
-Campus -> Dorm -> Station -> Terminal
-
-Distance between vertices:
-  Campus -> Dorm : 4
-  Dorm -> Station : 9
-  Station -> Terminal : 6
-
-Total distance: 19
+Route: Campus → Dorm → Station → Terminal
+┌────┬─────────┬──────────┬──────────┐
+│ No │ From    │ To       │ Distance │
+├────┼─────────┼──────────┼──────────┤
+│  1 │ Campus  │ Dorm     │        4 │
+│  2 │ Dorm    │ Station  │        9 │
+│  3 │ Station │ Terminal │        6 │
+├────┴─────────┴──────────┼──────────┤
+│ Total distance          │       19 │
+└─────────────────────────┴──────────┘
 ```
+
+The output answers the three things the brief asks for: the `Route` line lists the vertices passed, each table row is the distance between two consecutive vertices, and the last row is the total distance.
 
 ### 5️⃣ (Optional) Edit the graph and search again
 
@@ -281,17 +294,18 @@ Select menu: 6
 Origin vertex     : Campus
 Destination vertex: Terminal
 
-=== SHORTEST ROUTE ===
-Campus -> Dorm -> Market -> Mall -> Station -> Terminal
-
-Distance between vertices:
-  Campus -> Dorm : 4
-  Dorm -> Market : 2
-  Market -> Mall : 5
-  Mall -> Station : 3
-  Station -> Terminal : 6
-
-Total distance: 20
+Route: Campus → Dorm → Market → Mall → Station → Terminal
+┌────┬─────────┬──────────┬──────────┐
+│ No │ From    │ To       │ Distance │
+├────┼─────────┼──────────┼──────────┤
+│  1 │ Campus  │ Dorm     │        4 │
+│  2 │ Dorm    │ Market   │        2 │
+│  3 │ Market  │ Mall     │        5 │
+│  4 │ Mall    │ Station  │        3 │
+│  5 │ Station │ Terminal │        6 │
+├────┴─────────┴──────────┼──────────┤
+│ Total distance          │       20 │
+└─────────────────────────┴──────────┘
 ```
 
 > [!WARNING]
@@ -359,7 +373,8 @@ Graph.first
 | `add_edge(name1, name2, weight)` | 🔗 Add an undirected edge (both directions) |
 | `delete_edge(name1, name2)` | ✂️ Delete an edge in both directions |
 | `count_vertex()` | 🔢 Count the vertices |
-| `show()` | 👀 Print the graph |
+| `show()` | 👀 Print the graph as plain text |
+| `adjacency()` | 📋 Return the graph as a list of `(vertex, [(neighbor, weight), ...])`, read from the linked lists. Used by menu 5. |
 | `shortest_path(start_name, end_name)` | 🧭 Return the shortest route and its total distance |
 
 ---
@@ -411,7 +426,7 @@ flowchart TD
 | `add_edge` | `O(V + deg(v))` | Two vertex lookups and a duplicate check. The insert itself is `O(1)` (insert first). |
 | `delete_edge` | `O(V + deg(u) + deg(v))` | Two vertex lookups, then removal from both edge lists |
 | `count_vertex` | `O(V)` | Walk through the vertex list |
-| `show` | `O(V + E)` | Visit every vertex and every edge |
+| `show` / `adjacency` | `O(V + E)` | Visit every vertex and every edge |
 
 ### Helper structures
 
@@ -464,14 +479,15 @@ Select menu: 6
 Origin vertex     : Bergen
 Destination vertex: Hamar
 
-=== SHORTEST ROUTE ===
-Bergen -> Lillehammer -> Hamar
-
-Distance between vertices:
-  Bergen -> Lillehammer : 430
-  Lillehammer -> Hamar : 60
-
-Total distance: 490
+Route: Bergen → Lillehammer → Hamar
+┌────┬─────────────┬─────────────┬──────────┐
+│ No │ From        │ To          │ Distance │
+├────┼─────────────┼─────────────┼──────────┤
+│  1 │ Bergen      │ Lillehammer │      430 │
+│  2 │ Lillehammer │ Hamar       │       60 │
+├────┴─────────────┴─────────────┼──────────┤
+│ Total distance                 │      490 │
+└────────────────────────────────┴──────────┘
 ```
 
 ### 🔍 Search Trace

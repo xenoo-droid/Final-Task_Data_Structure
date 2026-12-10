@@ -188,6 +188,20 @@ class Graph:
             print(f"{p.name} -> " + (", ".join(neighbors) if neighbors else "-"))
             p = p.next
 
+    # Adjacency List
+    def adjacency(self):
+        result = []
+        p = self.first
+        while p is not None:
+            neighbors = []
+            e = p.first_edge
+            while e is not None:
+                neighbors.append((e.vertex.name, e.weight))
+                e = e.next
+            result.append((p.name, neighbors))
+            p = p.next
+        return result
+
     # Reset Vertex
     def _reset(self):
         p = self.first
