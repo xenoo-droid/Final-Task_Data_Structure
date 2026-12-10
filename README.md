@@ -24,7 +24,7 @@ The graph, stack, and route search are built from scratch on top of linked lists
 - [🧰 Tech Stack](#-tech-stack)
 - [✨ Features](#-features)
 - [📁 Project Structure](#-project-structure)
-- [🚀 Getting Started](#-getting-started)
+- [🚀 How to Run](#-how-to-run)
 - [🧭 Menu Overview](#-menu-overview)
 - [📝 Manual Input Guide](#-manual-input-guide)
 - [🧱 Data Structure Design](#-data-structure-design)
@@ -103,23 +103,80 @@ Final-Task_Data_Structure/
 
 ---
 
-## 🚀 Getting Started
+## 🚀 How to Run
 
-**Requirements**
+### 1️⃣ Check Python
 
-- 🐍 Python 3.8 or newer.
-- 📦 No extra packages.
+Open a terminal and check that Python 3.8 or newer is installed:
 
-**Run**
+```bash
+python --version
+```
+
+- 🪟 On Windows, if `python` is not recognized, try `py --version`.
+- 🍎 On macOS or Linux, use `python3 --version`.
+- 📥 No Python yet? Download it from [python.org](https://www.python.org/downloads/). On Windows, tick **Add python.exe to PATH** during install.
+
+No extra packages are needed.
+
+### 2️⃣ Get the code
+
+**Option A: Git**
 
 ```bash
 git clone https://github.com/xenoo-droid/Final-Task_Data_Structure.git
 cd Final-Task_Data_Structure
-python main.py
 ```
+
+**Option B: ZIP**
+
+1. On the GitHub page, click **Code** → **Download ZIP**.
+2. Extract the ZIP.
+3. Open the extracted folder `Final-Task_Data_Structure-main`.
+
+### 3️⃣ Open a terminal in the project folder
+
+| Where | How |
+|---|---|
+| 🪟 Windows File Explorer | Open the project folder, click the address bar, type `cmd`, then press Enter. On Windows 11 you can also right-click inside the folder → **Open in Terminal**. |
+| 🍎 macOS / 🐧 Linux | `cd` into the project folder. |
+| 💻 VS Code | **File** → **Open Folder**, pick the project folder, then **Terminal** → **New Terminal**. |
+
+### 4️⃣ Run the program
+
+| OS | Command |
+|---|---|
+| 🪟 Windows | `python main.py` (or `py main.py`) |
+| 🍎 macOS / 🐧 Linux | `python3 main.py` |
+
+In VS Code you can also open `main.py` and click **▶ Run Python File** at the top right. This button needs the Python extension.
 
 > [!NOTE]
 > Keep `graph_adt.py` and `main.py` in the same folder. `main.py` imports the `Graph` class from `graph_adt.py`.
+
+### 5️⃣ Quick test
+
+Type these inputs one by one, pressing Enter after each:
+
+| Input | What happens |
+|---|---|
+| `7` | Loads the Norway sample map: `Sample data loaded: 21 vertices, 32 edges.` |
+| `6` | Opens the shortest route menu |
+| `Bergen` | Origin vertex |
+| `Hamar` | Destination vertex. The table should end with `Total distance` 490. |
+| `0` | Exits the program |
+
+To build your own graph instead, follow the [📝 Manual Input Guide](#-manual-input-guide).
+
+### 🔧 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `'python' is not recognized ...` or the Microsoft Store opens | Run `py main.py`, or reinstall Python with **Add python.exe to PATH** ticked. |
+| `can't open file ... main.py': [Errno 2] No such file or directory` | The terminal is in the wrong folder. `cd` into the folder that contains `main.py`. |
+| `ModuleNotFoundError: No module named 'graph_adt'` | `graph_adt.py` is missing next to `main.py`. Put both files in the same folder. |
+| `SyntaxError` right at the start | Python is too old. Check `python --version` and use Python 3.8 or newer (`python3` on macOS/Linux). |
+| Table lines look broken | Use Windows Terminal, PowerShell, or the VS Code terminal. Their fonts include box-drawing characters. |
 
 ---
 
