@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🗺️ Final-Task_Data_Structure
+# 🗺️ Shortest Route Finder
 
-### Shortest Route Finder on a Weighted Graph Built with Multi Linked Lists
+### Dijkstra Shortest Path on a Weighted Graph Built with Multi Linked Lists
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![CLI](https://img.shields.io/badge/Interface-CLI-4D4D4D?logo=windowsterminal&logoColor=white)
@@ -93,7 +93,7 @@ The app ships with a sample map of Norway: **21 cities** connected by **32 roads
 ## 📁 Project Structure
 
 ```
-Final-Task_Data_Structure/
+shortest-route-finder/
 ├── 📄 README.md
 ├── 🐍 graph_adt.py        # ADT: Edge, Vertex, Stack, PriorityQueue, Graph
 ├── 🐍 main.py             # CLI menu, table output, and sample data
@@ -124,15 +124,15 @@ No extra packages are needed.
 **Option A: Git**
 
 ```bash
-git clone https://github.com/xenoo-droid/Final-Task_Data_Structure.git
-cd Final-Task_Data_Structure
+git clone https://github.com/xenoo-droid/shortest-route-finder.git
+cd shortest-route-finder
 ```
 
 **Option B: ZIP**
 
 1. On the GitHub page, click **Code** → **Download ZIP**.
 2. Extract the ZIP.
-3. Open the extracted folder `Final-Task_Data_Structure-main`.
+3. Open the extracted folder `shortest-route-finder-main`.
 
 ### 3️⃣ Open a terminal in the project folder
 
